@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Abubakar - Full Stack Developer Resume</title>
+    <!-- Font Awesome CDN for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            background: white;
+            font-size: 11pt;
+        }
+        
+        .resume-container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+            padding: 0.75in;
+            min-height: 11in;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 15px;
+        }
+        
+        .name {
+            font-size: 28pt;
+            font-weight: 700;
+            color: #1e40af;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .title {
+            font-size: 14pt;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 10pt;
+            color: #4b5563;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+        }
+        
+        .contact-item i {
+            width: 16px;
+            text-align: center;
+            color: #2563eb;
+        }
+        
+        .contact-item a {
+            color: #4b5563;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .contact-item a:hover {
+            color: #2563eb;
+        }
+        
+        /* Section Headers */
+        .section {
+            margin-bottom: 18px;
+        }
+        
+        .section-title {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #1e40af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            text-align: left !important;
+        }
+        
+        /* Professional Summary */
+        .summary-text {
+            text-align: justify;
+            line-height: 1.5;
+            color: #374151;
+        }
+        
+        /* Experience Section */
+        .job {
+            margin-bottom: 16px;
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 11.5pt;
+            color: #1f2937;
+        }
+        
+        .job-duration {
+            font-weight: 500;
+            color: #6b7280;
+            font-size: 10pt;
+        }
+        
+        .company-location {
+            font-style: italic;
+            color: #6b7280;
+            font-size: 10pt;
+            margin-bottom: 8px;
+        }
+        
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .job-description li {
+            margin-bottom: 6px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .job-description li::before {
+            content: "▸";
+            color: #2563eb;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 8px;
+            align-items: start;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            color: #374151;
+            text-align: left;
+            padding-right: 10px;
+        }
+        
+        .skill-items {
+            color: #4b5563;
+            line-height: 1.4;
+        }
+        
+        /* Education Section */
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .degree {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .institution {
+            color: #6b7280;
+            font-style: italic;
+        }
+        
+        /* Print Optimization */
+        @media print {
+            body {
+                font-size: 10.5pt;
+            }
+            
+            .resume-container {
+                padding: 0.5in;
+                box-shadow: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+                margin-bottom: 15px;
+            }
+            
+            .job {
+                page-break-inside: avoid;
+                margin-bottom: 14px;
+            }
+            
+            /* Ensure links are visible in PDF */
+            .contact-item a {
+                color: #4b5563 !important;
+                text-decoration: underline;
+            }
+            
+            /* Ensure icons are visible in PDF */
+            .contact-item i {
+                color: #2563eb !important;
+            }
+        }
+        
+        /* Download Button */
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        @media print {
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="downloadPDF()">Download PDF</button>
+    
+    <div class="resume-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="name">MUHAMMAD ABUBAKAR</h1>
+            <p class="title">Full Stack JavaScript Developer</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Lahore, Punjab, Pakistan</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:stackvortex@gmail.com">stackvortex@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+92 327 4983763</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <a href="https://linkedin.com/in/muhammad-abubakar-esta" target="_blank">linkedin.com/in/muhammad-abubakar-esta</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <a href="https://github.com/stack-vortex" target="_blank">github.com/stack-vortex</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary-text">
+                Highly accomplished Full Stack JavaScript Developer with 2.5+ years of progressive experience delivering scalable web and mobile applications. Expert in modern frontend frameworks (React, Next.js, Svelte) and backend technologies (Node.js, NestJS, Express.js) with proven ability to architect end-to-end solutions. Specialized in AI integration (OpenAI, Claude AI), cross-platform mobile development (React Native, Expo), and cloud deployment. Demonstrated track record of leading complex projects, optimizing application performance, and driving technical innovation in fast-paced environments. Strong expertise in database design (PostgreSQL, MongoDB) and DevOps practices.
+            </p>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="section">
+            <h2 class="section-title">Core Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">Programming Languages:</div>
+                <div class="skill-items">JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL</div>
+                
+                <div class="skill-category">Frontend Development:</div>
+                <div class="skill-items">React.js, Next.js, Svelte, Vue.js, Redux, Context API, Vite, Webpack, Tailwind CSS, Ant Design, Material-UI, Responsive Design, Progressive Web Apps (PWA)</div>
+                
+                <div class="skill-category">Mobile Development:</div>
+                <div class="skill-items">React Native, Expo, Cross-platform Development, Mobile UI/UX, App Store Deployment</div>
+                
+                <div class="skill-category">Backend Development:</div>
+                <div class="skill-items">Node.js, Express.js, NestJS, RESTful APIs, GraphQL, Microservices Architecture, API Gateway, Authentication (JWT, OAuth)</div>
+                
+                <div class="skill-category">Databases & ORM:</div>
+                <div class="skill-items">PostgreSQL, MongoDB, MySQL, Prisma ORM, Sequelize, Database Design, Query Optimization</div>
+                
+                <div class="skill-category">Cloud & DevOps:</div>
+                <div class="skill-items">Vercel, Railway, DigitalOcean, AWS, Docker, CI/CD Pipelines, Git, GitHub Actions</div>
+                
+                <div class="skill-category">AI & Automation:</div>
+                <div class="skill-items">OpenAI API Integration, Claude AI, N8N Automation, Machine Learning APIs, Chatbot Development</div>
+                
+                <div class="skill-category">Additional Technologies:</div>
+                <div class="skill-items">Strapi CMS, Firebase, Supabase, Stripe Integration, PayPal API, WebSocket, Real-time Applications</div>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title">JavaScript Developer</div>
+                    <div class="job-duration">June 2024 – Present</div>
+                </div>
+                <div class="company-location">Fiction Developers • Lahore, Pakistan</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Architected and developed CurateLearn.com, an AI-powered educational platform serving 10,000+ users, utilizing React.js, NestJS, PostgreSQL, and advanced AI integrations</li>
+                        <li>Engineered SkyEye AI camera training and detection platform with real-time data processing, implementing computer vision APIs and WebSocket connections for live monitoring</li>
+                        <li>Built Splenper marketplace platform (web & mobile) connecting 500+ businesses with influencers, implementing complex matching algorithms and payment processing</li>
+                        <li>Integrated advanced AI solutions (OpenAI GPT-4, Claude AI) across multiple applications, improving user engagement by 40% and reducing support tickets by 60%</li>
+                        <li>Led cross-functional team of 4 developers, implementing Agile methodologies and code review processes that improved delivery time by 30%</li>
+                        <li>Optimized application performance using React.js lazy loading, database indexing, and CDN implementation, achieving 95+ PageSpeed scores</li>
+                        <li>Developed robust mobile applications using Expo and React Native, ensuring 99.9% crash-free sessions across iOS and Android platforms</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title">Full Stack Developer</div>
+                    <div class="job-duration">January 2023 – June 2024</div>
+                </div>
+                <div class="company-location">Develons • Lahore, Pakistan</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Promoted from Junior Developer after consistently exceeding performance targets and demonstrating leadership capabilities in complex project delivery</li>
+                        <li>Developed and maintained 8+ full-stack web applications using Node.js, Express.js, and MySQL, serving enterprise clients with 99.5% uptime</li>
+                        <li>Spearheaded mobile application development initiative using React Native and Expo, delivering 3 successful cross-platform applications</li>
+                        <li>Collaborated on enterprise ERP system development, implementing inventory management and reporting modules that improved operational efficiency by 25%</li>
+                        <li>Established coding standards and documentation protocols, reducing onboarding time for new developers by 50%</li>
+                        <li>Implemented automated testing strategies using Jest and Cypress, achieving 85% code coverage and reducing production bugs by 40%</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title">Web Developer Intern</div>
+                    <div class="job-duration">June 2022 – December 2022</div>
+                </div>
+                <div class="company-location">House of Professional • Lahore, Pakistan</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Gained comprehensive foundation in modern web development technologies including HTML5, CSS3, JavaScript ES6+, and responsive design principles</li>
+                        <li>Contributed to 5+ client projects, focusing on frontend development, bug resolution, and user interface improvements</li>
+                        <li>Collaborated with senior developers in code reviews and agile development processes, demonstrating rapid learning and adaptation</li>
+                        <li>Assisted in database design and API development, gaining hands-on experience with full-stack development practices</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <div>
+                    <div class="degree">Bachelor of Science in Computer Science</div>
+                    <div class="institution">Government Science College</div>
+                </div>
+                <div class="job-duration">Graduated 2022</div>
+            </div>
+        </section>
+
+        <!-- Key Achievements -->
+        <section class="section">
+            <h2 class="section-title">Key Achievements</h2>
+            <div class="job-description">
+                <ul>
+                    <li>Successfully delivered 15+ web and mobile applications with 100% client satisfaction rate</li>
+                    <li>Reduced application load times by 60% through performance optimization and modern development practices</li>
+                    <li>Implemented AI-driven features that increased user engagement by 40% across multiple platforms</li>
+                    <li>Led technical interviews and mentored 3 junior developers, contributing to team growth and knowledge sharing</li>
+                    <li>Achieved 99.9% uptime across all deployed applications through robust error handling and monitoring</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Enhanced PDF download function
+        async function downloadPDF() {
+            const btn = document.querySelector('.download-btn');
+            btn.style.display = 'none';
+            
+            // Optimize for PDF
+            document.body.style.fontSize = '10.5pt';
+            document.querySelector('.resume-container').style.padding = '0.5in';
+            
+            // Trigger print
+            setTimeout(() => {
+                window.print();
+                
+                // Reset after print
+                setTimeout(() => {
+                    btn.style.display = 'block';
+                    document.body.style.fontSize = '11pt';
+                    document.querySelector('.resume-container').style.padding = '0.75in';
+                }, 1000);
+            }, 100);
+        }
+
+        // Auto-adjust font size based on content
+        function optimizeLayout() {
+            const container = document.querySelector('.resume-container');
+            const height = container.scrollHeight;
+            const maxHeight = window.innerHeight * 0.95;
+            
+            if (height > maxHeight) {
+                document.body.style.fontSize = '10pt';
+            }
+        }
+
+        window.addEventListener('load', optimizeLayout);
+        window.addEventListener('resize', optimizeLayout);
+    </script>
+</body>
+</html>
