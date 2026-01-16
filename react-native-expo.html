@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Abubakar - React Native / Expo Developer Resume</title>
+    <!-- Font Awesome CDN for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            background: white;
+            font-size: 11pt;
+        }
+        
+        .resume-container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+            padding: 0.75in;
+            min-height: 11in;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 15px;
+        }
+        
+        .name {
+            font-size: 28pt;
+            font-weight: 700;
+            color: #1e40af;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .title {
+            font-size: 14pt;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 10pt;
+            color: #4b5563;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+        }
+        
+        .contact-item i {
+            width: 16px;
+            text-align: center;
+            color: #2563eb;
+        }
+        
+        .contact-item a {
+            color: #4b5563;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .contact-item a:hover {
+            color: #2563eb;
+        }
+        
+        /* Section Headers */
+        .section {
+            margin-bottom: 18px;
+        }
+        
+        .section-title {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #1e40af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            text-align: left !important;
+        }
+        
+        /* Professional Summary */
+        .summary-text {
+            text-align: justify;
+            line-height: 1.5;
+            color: #374151;
+        }
+        
+        /* Experience Section */
+        .job {
+            margin-bottom: 16px;
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            font-size: 11.5pt;
+            color: #1f2937;
+        }
+        
+        .job-duration {
+            font-weight: 500;
+            color: #6b7280;
+            font-size: 10pt;
+        }
+        
+        .company-location {
+            font-style: italic;
+            color: #6b7280;
+            font-size: 10pt;
+            margin-bottom: 8px;
+        }
+        
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .job-description li {
+            margin-bottom: 6px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .job-description li::before {
+            content: "▸";
+            color: #2563eb;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 8px;
+            align-items: start;
+        }
+        
+        .skill-category {
+            font-weight: 600;
+            color: #374151;
+            text-align: left;
+            padding-right: 10px;
+        }
+        
+        .skill-items {
+            color: #4b5563;
+            line-height: 1.4;
+        }
+        
+        /* Education Section */
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .degree {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .institution {
+            color: #6b7280;
+            font-style: italic;
+        }
+        
+        /* Print Optimization */
+        @media print {
+            body {
+                font-size: 10.5pt;
+            }
+            
+            .resume-container {
+                padding: 0.5in;
+                box-shadow: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+                margin-bottom: 15px;
+            }
+            
+            .job {
+                page-break-inside: avoid;
+                margin-bottom: 14px;
+            }
+            
+            /* Ensure links are visible in PDF */
+            .contact-item a {
+                color: #4b5563 !important;
+                text-decoration: underline;
+            }
+            
+            /* Ensure icons are visible in PDF */
+            .contact-item i {
+                color: #2563eb !important;
+            }
+        }
+        
+        /* Download Button */
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        @media print {
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="downloadPDF()">Download PDF</button>
+    
+    <div class="resume-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="name">MUHAMMAD ABUBAKAR</h1>
+            <p class="title">React Native / Expo Developer</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Lahore, Punjab, Pakistan</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:stackvortex@gmail.com">stackvortex@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+92 327 4983763</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <a href="https://linkedin.com/in/muhammad-abubakar-esta" target="_blank">linkedin.com/in/muhammad-abubakar-esta</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <a href="https://github.com/stack-vortex" target="_blank">github.com/stack-vortex</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary-text">
+                React Native / Expo developer (2.5+ yrs) shipping cross-platform apps end-to-end. Started directly in React Native (not a web-to-mobile transition). Comfortable with Expo SDK, native modules when needed, EAS build/submit, push notifications, deep linking, offline data, and publishing to Play Store/App Store. I focus on clean UI, stable releases, and fast iteration with OTA updates.
+            </p>
+        </section>
+
+        <!-- Technical Skills -->
+        <section class="section">
+            <h2 class="section-title">Core Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">Languages:</div>
+                <div class="skill-items">TypeScript, JavaScript (ES6+)</div>
+                
+                <div class="skill-category">Mobile Frameworks:</div>
+                <div class="skill-items">React Native, Expo SDK, Expo Router, light native modules (iOS/Android)</div>
+                
+                <div class="skill-category">App Delivery:</div>
+                <div class="skill-items">EAS Build/Submit, OTA updates, Play Store & App Store release</div>
+                
+                <div class="skill-category">Core Features:</div>
+                <div class="skill-items">Push Notifications (FCM/APNs), Deep Linking, Auth flows, Offline storage (MMKV/AsyncStorage), Media/Camera, Maps & Location</div>
+                
+                <div class="skill-category">State & Data:</div>
+                <div class="skill-items">React Query, Zustand/Redux Toolkit, REST/GraphQL integration</div>
+                
+                <div class="skill-category">Performance & Quality:</div>
+                <div class="skill-items">Hermes, profiling, Sentry/Crashlytics, Jest/RNTL, Detox basics</div>
+            </div>
+        </section>
+
+        <!-- Professional Experience -->
+        <section class="section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title">React Native / Expo Developer</div>
+                    <div class="job-duration">June 2024 – Present</div>
+                </div>
+                <div class="company-location">Fiction Developers • Lahore, Pakistan</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Own React Native + Expo delivery for client apps: navigation, data layer, and releases</li>
+                        <li>Shipped 2 apps to the Play Store; handled signing, EAS builds, and OTA update flow</li>
+                        <li>Implemented push notifications, deep links, and offline-friendly data with React Query + MMKV</li>
+                        <li>Integrated camera/media, location/maps, and occasional native module bridges when Expo SDK lacked coverage</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title">React Native Developer</div>
+                    <div class="job-duration">January 2023 – June 2024</div>
+                </div>
+                <div class="company-location">Develons • Lahore, Pakistan</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Started career in React Native + Expo and delivered apps from MVP to store readiness (Play Store/App Store)</li>
+                        <li>Built auth flows (OTP/email), secure storage, and role-based UI using Zustand/Redux Toolkit</li>
+                        <li>Added payments (Stripe/PayPal), handled receipts, and improved release hygiene with CI for mobile</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div class="job-title">Mobile Developer Intern</div>
+                    <div class="job-duration">June 2022 – December 2022</div>
+                </div>
+                <div class="company-location">House of Professional • Lahore, Pakistan</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Learned React Native basics, navigation, and Expo tooling through internal training</li>
+                        <li>Helped fix UI bugs, test on devices, and wire simple API calls under senior guidance</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <div>
+                    <div class="degree">Bachelor of Science in Computer Science</div>
+                    <div class="institution">Government Science College</div>
+                </div>
+                <div class="job-duration">Graduated 2022</div>
+            </div>
+        </section>
+
+        <!-- Key Achievements -->
+        <section class="section">
+            <h2 class="section-title">Key Achievements</h2>
+            <div class="job-description">
+                <ul>
+                    <li>Deployed React Native / Expo apps to Play Store and App Store with EAS and OTA updates</li>
+                    <li>Set up monitoring (Sentry/Crashlytics) and profiling habits to keep builds stable</li>
+                    <li>Built reusable components and release checklists to ship faster with fewer surprises</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Enhanced PDF download function
+        async function downloadPDF() {
+            const btn = document.querySelector('.download-btn');
+            btn.style.display = 'none';
+            
+            // Optimize for PDF
+            document.body.style.fontSize = '10.5pt';
+            document.querySelector('.resume-container').style.padding = '0.5in';
+            
+            // Trigger print
+            setTimeout(() => {
+                window.print();
+                
+                // Reset after print
+                setTimeout(() => {
+                    btn.style.display = 'block';
+                    document.body.style.fontSize = '11pt';
+                    document.querySelector('.resume-container').style.padding = '0.75in';
+                }, 1000);
+            }, 100);
+        }
+
+        // Auto-adjust font size based on content
+        function optimizeLayout() {
+            const container = document.querySelector('.resume-container');
+            const height = container.scrollHeight;
+            const maxHeight = window.innerHeight * 0.95;
+            
+            if (height > maxHeight) {
+                document.body.style.fontSize = '10pt';
+            }
+        }
+
+        window.addEventListener('load', optimizeLayout);
+        window.addEventListener('resize', optimizeLayout);
+    </script>
+</body>
+</html>
